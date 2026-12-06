@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client';
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, Component } from 'react';
 import './common/style.css';
 
 // Two clients in one bundle: /tv is the passive 3D screen, /phone is the camera + controller.
@@ -19,6 +19,13 @@ function Home() { // one link for every screen: each device says what it is
   );
 }
 
+class Crash extends Component { // a crash shows its reason instead of a black screen (old TV browsers)
+  state = { e: null };
+  static getDerivedStateFromError(e) { return { e }; }
+  componentDidCatch(e) { window.__showErr?.(String(e?.message || e)); }
+  render() { return this.state.e ? <main className="home"><h1>Something went wrong</h1><p>{String(this.state.e?.message || this.state.e)}</p></main> : this.props.children; }
+}
+
 createRoot(document.getElementById('root')).render(
-  <Suspense fallback={<div className="loading">Loading…</div>}>{q.has('tv') ? <Tv /> : q.has('phone') || q.has('room') ? <Phone /> : <Home />}</Suspense>,
+  <Crash><Suspense fallback={<div className="loading">Loading…</div>}>{q.has('tv') ? <Tv /> : q.has('phone') || q.has('room') ? <Phone /> : <Home />}</Suspense></Crash>,
 );
