@@ -1,0 +1,15 @@
+# Public repo: only what the static site needs. Everything else stays local.
+/*
+!/.gitignore
+!/README.md
+!/package.json
+!/package-lock.json
+!/.github/
+!/apps/
+/apps/*
+!/apps/web/
+!/packages/
+apps/web/dist/
+node_modules/
+*.log
+**/C*Users*
